@@ -6,7 +6,6 @@ import type { ChatMessage, Health } from '../types'
 
 const SUGGESTIONS = ['What is the leave policy?', 'What are the working hours?', 'Can I work from home?', 'Who do I contact for IT problems?']
 
-// Web Speech API (Chrome / Edge / Safari). Not in lib.dom for every TS version, so keep it loose.
 type SpeechRecognitionCtor = new () => {
   lang: string; interimResults: boolean; maxAlternatives: number
   onstart: () => void; onend: () => void; onerror: () => void
@@ -76,39 +75,40 @@ export default function Assistant() {
         <div className="bot-icon"><Bot /></div>
         <div>
           <h3>Employee Handbook Assistant</h3>
-          <p className="muted">Ask questions about company policies and procedures.</p>
+          <p className="muted">Answers are grounded in the latest uploaded handbook documents.</p>
         </div>
         <div className="head-right">
-          {health && (
-            <span className={`pill ${health.ai_configured ? 'ok' : 'warn'}`} title={health.ai_model ?? ''}>
-              {health.ai_configured ? `AI · ${health.ai_provider}` : 'NO AI KEY · SEARCH ONLY'}
-            </span>
-          )}
-          <button className={`btn small ${voice ? 'on' : ''}`} onClick={() => { if (voice) window.speechSynthesis?.cancel(); setVoice(!voice) }} title="Toggle spoken answers">
+          {health && <span className={`pill ${health.ai_configured ? 'ok' : 'warn'}`} title={health.ai_model ?? ''}>
+            {health.ai_configured ? `AI · ${health.ai_provider}` : 'NO AI KEY · SEARCH ONLY'}
+          </span>}
+          <button type="button" className={`btn small ${voice ? 'on' : ''}`} onClick={() => { if (voice) window.speechSynthesis?.cancel(); setVoice(!voice) }} title="Toggle spoken answers">
             {voice ? <Volume2 size={15} /> : <VolumeX size={15} />}<span>{voice ? 'Voice on' : 'Voice off'}</span>
           </button>
         </div>
       </div>
 
-      <div className="messages">
-        {chat.length === 0 && (
-          <div className="empty">
-            <Bot size={35} />
-            <h3>How can I help you?</h3>
-            <p>Try asking about leave, attendance, benefits or workplace policies.</p>
-            <div className="suggestions">
-              {SUGGESTIONS.map((s) => <button key={s} onClick={() => ask(undefined, s)}>{s}</button>)}
-            </div>
-          </div>
-        )}
-        {chat.map((m, i) => (
-          <div className={`bubble ${m.role}`} key={i}>
-            <b>{m.role === 'user' ? 'You' : 'Handbook Assistant'}</b>
-            <p>{plain(m.text)}</p>
-            {!!m.sources?.length && <small>Sources: {m.sources.map((s) => `${s.title} › ${s.section}`).join(' · ')}</small>}
-          </div>
-        ))}
-        {busy && <div className="bubble assistant">Searching the handbook and writing an answer…</div>}
+      <div className="messages" aria-live="polite" aria-busy={busy}>
+        {chat.length === 0 && <div className="empty">
+          <Bot size={35} />
+          <h3>How can I help you?</h3>
+          <p>Try asking about leave, attendance, benefits or workplace policies.</p>
+          <div className="suggestions">{SUGGESTIONS.map((s) => <button key={s} onClick={() => ask(undefined, s)}>{s}</button>)}</div>
+        </div>}
+        {chat.map((m, i) => <div className={`bubble ${m.role}`} key={i}>
+          <b>{m.role === 'user' ? 'You' : 'Handbook Assistant'}</b>
+          <p>{plain(m.text)}</p>
+          {!!m.sources?.length && <div className="source-list">
+            <small className="source-heading">HANDBOOK REFERENCES</small>
+            {m.sources.map((s, n) => <small className="source-item" key={`${s.title}-${s.section}-${n}`}>
+              <FileTextIcon /> <span>{s.title} · {s.section} · Version {s.version}</span>
+            </small>)}
+          </div>}
+          {m.fallback && <small className="answer-note">Search-only response · verify important details with HR</small>}
+        </div>)}
+        {busy && <div className="bubble assistant typing" role="status">
+          <b>Handbook Assistant</b>
+          <p>Searching relevant handbook sections <span className="typing-dots"><i /><i /><i /></span></p>
+        </div>}
         <div ref={bottom} />
       </div>
 
@@ -117,7 +117,11 @@ export default function Assistant() {
         <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={1000} placeholder={listening ? 'Listening…' : 'Ask or speak a question about the handbook…'} />
         <button className="btn primary" disabled={busy || !q.trim()} aria-label="Send"><Send size={17} /></button>
       </form>
-      <p className="disclaimer">AI answers are based on uploaded handbook content. Confirm important matters with HR.</p>
+      <p className="disclaimer">AI answers are based on uploaded handbook content, not personal employment records. Confirm important matters with HR.</p>
     </div>
   )
+}
+
+function FileTextIcon() {
+  return <span className="source-mark" aria-hidden="true">§</span>
 }
