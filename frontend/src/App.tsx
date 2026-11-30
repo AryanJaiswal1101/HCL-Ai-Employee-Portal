@@ -7,6 +7,7 @@ import Assistant from './pages/Assistant'
 import Dashboard from './pages/Dashboard'
 import Employees from './pages/Employees'
 import Policies from './pages/Policies'
+import Leaves from './pages/Leaves'
 import type { User } from './types'
 
 const pageFromHash = (): PageId => {
@@ -55,6 +56,7 @@ export default function App() {
       {current === 'employees' && <Employees user={user} />}
       {current === 'policies' && <Policies user={user} />}
       {current === 'audit' && <AuditLogs />}
+      {current === 'leaves' && <Leaves user={user} />}
     </Layout>
   )
 }
