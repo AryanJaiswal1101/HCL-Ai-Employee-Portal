@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .config import STATIC_DIR, settings
 from .database import Base, SessionLocal, engine
-from .routers import assistant, auth, employees, meta, policies
+from .routers import assistant, auth, employees, leaves, meta, policies
 from .seed import seed
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -25,7 +25,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="HCL Capital Employee Portal API", version="3.0.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins, allow_methods=["*"], allow_headers=["*"])
 
-for module in (meta, auth, employees, policies, assistant):
+for module in (meta, auth, employees, leaves, policies, assistant):
     app.include_router(module.router)
 
 # ---- Serve the built React app from the same server (one URL, no CORS, one free deployment) ----
