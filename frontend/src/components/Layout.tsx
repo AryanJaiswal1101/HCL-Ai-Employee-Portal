@@ -1,17 +1,18 @@
-import { Activity, Bot, CalendarDays, FileText, KeyRound, LayoutDashboard, LogOut, Users } from 'lucide-react'
+import { Activity, BarChart3, Bot, CalendarDays, FileText, KeyRound, LayoutDashboard, LogOut, Users } from 'lucide-react'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { api, ApiError } from '../api'
 import type { User } from '../types'
 import Modal from './Modal'
 import { useToast } from './Toast'
 
-export type PageId = 'dashboard' | 'assistant' | 'employees' | 'policies' | 'audit' | 'leaves'
+export type PageId = 'dashboard' | 'assistant' | 'employees' | 'policies' | 'audit' | 'leaves' | 'analytics'
 
 export const PAGES: { id: PageId; label: string; icon: typeof Bot; staffOnly?: boolean }[] = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'assistant', label: 'AI Handbook Assistant', icon: Bot },
   { id: 'employees', label: 'Employees', icon: Users },
   { id: 'leaves', label: 'Leave Management', icon: CalendarDays },
+  { id: 'analytics', label: 'Workforce Analytics', icon: BarChart3, staffOnly: true },
   { id: 'policies', label: 'Policies & Handbook', icon: FileText },
   { id: 'audit', label: 'Audit Logs', icon: Activity, staffOnly: true },
 ]
