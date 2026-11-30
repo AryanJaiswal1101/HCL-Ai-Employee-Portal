@@ -1,0 +1,41 @@
+/* HCL Employee Portal — motion layer (kept separate from base styles) */
+:root {
+  --motion-fast: 180ms;
+  --motion-smooth: 280ms;
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell main > header { animation: hcl-rise 420ms var(--motion-ease) both; }
+  .welcome { animation: hcl-rise 520ms var(--motion-ease) both; }
+  .stats .stat { animation: hcl-rise 520ms var(--motion-ease) both; }
+  .stats .stat:nth-child(2) { animation-delay: 70ms; }
+  .stats .stat:nth-child(3) { animation-delay: 140ms; }
+  .panel { animation: hcl-rise 560ms var(--motion-ease) both; }
+  .login-card { animation: hcl-login-in 650ms var(--motion-ease) both; }
+  .nav, .btn, .icon-btn, .stat, .panel, .policy, .suggestions button {
+    transition: transform var(--motion-smooth) var(--motion-ease),
+      box-shadow var(--motion-smooth) var(--motion-ease),
+      background-color var(--motion-fast) ease,
+      border-color var(--motion-fast) ease,
+      color var(--motion-fast) ease;
+  }
+  .nav:hover { transform: translateX(3px); }
+  .btn:hover:not(:disabled), .suggestions button:hover { transform: translateY(-2px); }
+  .stat:hover, .panel:hover { box-shadow: 0 12px 30px #1e315014; }
+  .welcome svg { animation: hcl-float 4s ease-in-out infinite; }
+  .bubble { animation: hcl-message-in 240ms var(--motion-ease) both; }
+  .banner { transition: transform var(--motion-smooth) var(--motion-ease), box-shadow var(--motion-smooth) ease; }
+  .banner:hover { transform: translateY(-2px); box-shadow: 0 8px 20px #b7791f18; }
+  .modal { animation: hcl-rise 220ms var(--motion-ease) both; }
+}
+@keyframes hcl-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hcl-login-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes hcl-message-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hcl-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+@media (max-width: 900px) {
+  .nav:hover { transform: none; }
+  .welcome { padding: 24px 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
