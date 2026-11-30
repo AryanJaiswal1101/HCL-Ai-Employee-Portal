@@ -60,3 +60,21 @@ export interface AuditRow {
   details: string
   created_at: string
 }
+
+export interface LeaveRequest {
+  id: number
+  user_id: number
+  employee_name: string
+  employee_email: string
+  department: string
+  leave_type: string
+  start_date: string
+  end_date: string
+  days: number
+  reason: string
+  status: 'pending' | 'approved' | 'rejected'
+  decision_note: string
+  reviewed_by: string | null
+  created_at: string
+  reviewed_at: string | null
+}
