@@ -39,3 +39,15 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Assistant feedback and source citation presentation */
+.source-list { display: grid; gap: 6px; margin-top: 12px; padding-top: 9px; border-top: 1px solid #e5e9f2; }
+.source-heading { font-size: 9px !important; font-weight: 800; letter-spacing: 1px; color: #7785a0 !important; }
+.source-item { display: flex !important; align-items: baseline; gap: 7px; margin: 0 !important; color: #667493 !important; }
+.source-mark { display: inline-grid; place-items: center; width: 17px; height: 17px; flex: none; border-radius: 5px; background: #e9edff; color: #596fd0; font-weight: 800; }
+.answer-note { color: #9a752c !important; }
+.typing-dots { display: inline-flex; gap: 4px; margin-left: 5px; vertical-align: middle; }
+.typing-dots i { width: 5px; height: 5px; display: block; border-radius: 50%; background: #7183d8; animation: hcl-dot 1s ease-in-out infinite; }
+.typing-dots i:nth-child(2) { animation-delay: 140ms; }
+.typing-dots i:nth-child(3) { animation-delay: 280ms; }
+@keyframes hcl-dot { 0%,60%,100% { opacity: .35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
