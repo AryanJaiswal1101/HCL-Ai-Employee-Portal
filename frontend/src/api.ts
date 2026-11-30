@@ -1,4 +1,4 @@
-import type { AuditRow, ChatMessage, Dashboard, Health, PolicyItem, Source, User } from './types'
+import type { AuditRow, ChatMessage, Dashboard, Health, LeaveRequest, PolicyItem, Source, User } from './types'
 
 const BASE = (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, '') || '/api'
 
@@ -83,4 +83,7 @@ export const api = {
       json('POST', { question, history: history.slice(-6).map((m) => ({ role: m.role, text: m.text.slice(0, 3900) })) }),
     ),
   audit: () => request<AuditRow[]>('/audit-logs?limit=200'),
+  leaves: (status = '') => request<LeaveRequest[]>(`/leaves${status ? `?status=${status}` : ''}`),
+  createLeave: (body: { leave_type: string; start_date: string; end_date: string; reason: string }) => request<LeaveRequest>('/leaves', json('POST', body)),
+  decideLeave: (id: number, status: 'approved' | 'rejected', decision_note: string) => request<LeaveRequest>(`/leaves/${id}/decision`, json('PATCH', { status, decision_note })),
 }
