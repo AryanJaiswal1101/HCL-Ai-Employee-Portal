@@ -145,3 +145,11 @@ td b { color: #34415b; } .sub { display: block; font-size: 10px; color: #a0aabd;
   main { margin-left: 68px; padding: 20px 16px; } .stats, .departments, .form.grid2 { grid-template-columns: 1fr; }
   .assistant { height: calc(100vh - 150px); } .bubble { max-width: 92%; } .search { width: 100%; } .head-right .btn span { display: none; }
 }
+
+/* Leave management */
+.leave-welcome { margin-bottom: 18px; }
+.leave-review { display: grid; gap: 6px; min-width: 150px; }
+.leave-review .btn { width: 100%; }
+.leave-page textarea { width: 100%; border: 1px solid #e0e5ef; border-radius: 8px; padding: 11px 13px; font: inherit; resize: vertical; }
+.leave-page textarea:focus { outline: none; border-color: #7184e3; box-shadow: 0 0 0 3px #7184e31f; }
+@media (max-width: 900px) { .leave-review { min-width: 120px; } }
