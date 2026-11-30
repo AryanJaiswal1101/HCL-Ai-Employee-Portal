@@ -1,0 +1,9 @@
+# One command: docker compose up --build   ->  http://localhost:8000
+services:
+  portal:
+    build: .
+    env_file: .env
+    ports: ["8000:8000"]
+    volumes: ["portal_data:/app/data"]   # keeps the SQLite DB between restarts
+volumes:
+  portal_data:
