@@ -153,3 +153,26 @@ td b { color: #34415b; } .sub { display: block; font-size: 10px; color: #a0aabd;
 .leave-page textarea { width: 100%; border: 1px solid #e0e5ef; border-radius: 8px; padding: 11px 13px; font: inherit; resize: vertical; }
 .leave-page textarea:focus { outline: none; border-color: #7184e3; box-shadow: 0 0 0 3px #7184e31f; }
 @media (max-width: 900px) { .leave-review { min-width: 120px; } }
+
+
+/* ---------- workforce analytics ---------- */
+.analytics-toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:14px 0; flex-wrap:wrap; font-size:12px; }
+.analytics-stats { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.analytics-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+.analytics-bars { display:grid; gap:17px; margin-top:18px; }
+.analytics-bar-label { display:flex; justify-content:space-between; gap:12px; font-size:12px; margin-bottom:7px; color:#586781; }
+.analytics-bar-label b { color:#34415b; }
+.analytics-track { height:9px; border-radius:20px; background:#edf0f7; overflow:hidden; }
+.analytics-fill { height:100%; min-width:0; border-radius:20px; background:linear-gradient(90deg,#6177d8,#8a70d1); transition:width .5s ease; }
+.analytics-statuses { display:grid; gap:14px; margin:18px 0; }
+.analytics-statuses > div { display:flex; align-items:center; gap:10px; font-size:13px; color:#596780; }
+.analytics-statuses b { margin-left:auto; color:#34415b; }
+.status-mark { width:9px; height:9px; border-radius:50%; background:#c5a04a; }
+.status-mark.approved { background:#27956b; } .status-mark.rejected { background:#c34b5b; }
+.analytics-rate { display:flex; justify-content:space-between; gap:10px; font-size:11px; color:#8792a7; margin:20px 0 8px; }
+.analytics-rate strong { color:#34415b; font-size:16px; }
+.analytics-type-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+.analytics-type { display:flex; justify-content:space-between; gap:8px; background:#f7f8fc; border-radius:9px; padding:15px; font-size:12px; text-transform:capitalize; color:#68758d; }
+.analytics-type b { color:#34415b; }
+@media(max-width:1100px) { .analytics-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:900px) { .analytics-grid { grid-template-columns:1fr; } .analytics-type-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
