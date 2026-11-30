@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard'
 import Employees from './pages/Employees'
 import Policies from './pages/Policies'
 import Leaves from './pages/Leaves'
+import Analytics from './pages/Analytics'
 import type { User } from './types'
 
 const pageFromHash = (): PageId => {
@@ -47,7 +48,7 @@ export default function App() {
   if (!user) return <Login onLogin={(u) => setUser(u)} />
 
   const staff = user.role !== 'employee'
-  const current: PageId = page === 'audit' && !staff ? 'dashboard' : page
+  const current: PageId = (page === 'audit' || page === 'analytics') && !staff ? 'dashboard' : page
 
   return (
     <Layout user={user} page={current} go={go} logout={logout}>
@@ -57,6 +58,7 @@ export default function App() {
       {current === 'policies' && <Policies user={user} />}
       {current === 'audit' && <AuditLogs />}
       {current === 'leaves' && <Leaves user={user} />}
+      {current === 'analytics' && <Analytics />}
     </Layout>
   )
 }
